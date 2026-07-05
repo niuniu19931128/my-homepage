@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>郑杰 - 个人主页 / 职业履历</title>
+    <style>
+        :root {
+            --primary-color: #1e3a8a;
+            --secondary-color: #0d9488;
+            --text-dark: #1e293b;
+            --text-light: #64748b;
+            --bg-light: #f8fafc;
+            --card-bg: #ffffff;
+            --border-color: #e2e8f0;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            color: var(--text-dark);
+            background-color: var(--bg-light);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Hero Section */
+        header {
+            background: linear-gradient(135deg, #1e3a8a 0%, #0f172a 100%);
+            color: white;
+            padding: 80px 0 60px 0;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+        }
+
+        header .subtitle {
+            font-size: 1.25rem;
+            color: #93c5fd;
+            margin-bottom: 20px;
+            font-weight: 300;
+        }
+
+        header .tagline {
+            max-width: 750px;
+            margin: 0 auto;
+            font-size: 1rem;
+            color: #cbd5e1;
+        }
+
+        /* Nav */
+        nav {
+            background-color: white;
+            border-bottom: 1px solid var(--border-color);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav .nav-container {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            padding: 15px 0;
+        }
+
+        nav a {
+            color: var(--text-dark);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 1rem;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--secondary-color);
+        }
+
+        /* Section Global */
+        section {
+            padding: 60px 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        section:last-child {
+            border-bottom: none;
+        }
+
+        .section-title {
+            font-size: 1.75rem;
+            color: var(--primary-color);
+            margin-bottom: 40px;
+            text-align: center;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 50px;
+            height: 3px;
+            background-color: var(--secondary-color);
+            margin: 10px auto 0 auto;
+            border-radius: 2px;
+        }
+
+        /* About & Profile */
+        .profile-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 30px;
+        }
+        @media (min-width: 768px) {
+            .profile-grid {
+                grid-template-columns: 2fr 1fr;
+            }
+        }
+
+        .profile-text p {
+            margin-bottom: 15px;
+            color: #334155;
+            text-align: justify;
+        }
+
+        .skills-card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 25px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+
+        .skills-card h3 {
+            margin-bottom: 15px;
+            font-size: 1.15rem;
+            color: var(--primary-color);
+        }
+
+        .skills-list {
+            list-style: none;
+        }
+
+        .skills-list li {
+            margin-bottom: 10px;
+            padding-left: 15px;
+            position: relative;
+            font-size: 0.95rem;
+        }
+
+        .skills-list li::before {
+            content: '•';
+            color: var(--secondary-color);
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+        }
+
+        /* Timeline / Experience */
+        .timeline {
+            position: relative;
+            max-width: 850px;
+            margin: 0 auto;
+        }
+
+        .timeline-item {
+            padding: 25px 30px;
+            position: relative;
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            margin-bottom: 25px;
+        }
+
+        .timeline-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            margin-bottom: 12px;
+            border-bottom: 1px dashed var(--border-color);
+            padding-bottom: 10px;
+        }
+
+        .company-name {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+
+        .job-title {
+            font-size: 1rem;
+            font-weight: 500;
+            color: var(--secondary-color);
+        }
+
+        .job-date {
+            font-size: 0.9rem;
+            color: var(--text-light);
+        }
+
+        .timeline-body h4 {
+            font-size: 0.95rem;
+            color: var(--primary-color);
+            margin: 12px 0 6px 0;
+        }
+
+        .timeline-body ul {
+            padding-left: 20px;
+            font-size: 0.95rem;
+            color: #334155;
+            text-align: left;
+        }
+
+        .timeline-body li {
+            margin-bottom: 8px;
+            text-align: justify;
+        }
+
+        /* Honors & Gallery Grid */
+        .honors-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 25px;
+        }
+        @media (min-width: 768px) {
+            .honors-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .honor-card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .honor-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05);
+        }
+
+        .honor-img-container {
+            width: 100%;
+            height: 340px;
+            background-color: #f1f5f9;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            border-bottom: 1px solid var(--border-color);
+            position: relative;
+        }
+
+        .honor-img-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            background-color: #fafafa;
+        }
+
+        .honor-info {
+            padding: 20px;
+            text-align: left;
+        }
+
+        .honor-tag {
+            display: inline-block;
+            padding: 2px 8px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            border-radius: 4px;
+            margin-bottom: 8px;
+        }
+
+        .tag-digiwin { background-color: #ccfbf1; color: #115e59; }
+        .tag-suning { background-color: #dbeafe; color: #1e40af; }
+
+        .honor-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 6px;
+        }
+
+        .honor-desc {
+            font-size: 0.9rem;
+            color: var(--text-light);
+        }
+
+        /* Carousel Component */
+        .carousel-container {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+        .carousel-slides {
+            width: 100%;
+            height: 100%;
+            position: relative;
+        }
+        .carousel-slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            opacity: 0;
+            transition: opacity 0.4s ease-in-out;
+            background-color: #fafafa;
+            z-index: 1;
+        }
+        .carousel-slide.active {
+            opacity: 1;
+            z-index: 2;
+        }
+        .carousel-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(30, 58, 138, 0.75);
+            color: white;
+            border: none;
+            width: 36px;
+            height: 36px;
+            cursor: pointer;
+            font-size: 16px;
+            border-radius: 50%;
+            z-index: 10;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.3s;
+        }
+        .carousel-btn:hover {
+            background: var(--secondary-color);
+        }
+        .carousel-btn.prev { left: 12px; }
+        .carousel-btn.next { right: 12px; }
+        
+        .carousel-dots {
+            position: absolute;
+            bottom: 12px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 6px;
+            z-index: 10;
+        }
+        .dot {
+            width: 8px;
+            height: 8px;
+            background: rgba(0, 0, 0, 0.25);
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .dot.active {
+            background: var(--primary-color);
+            width: 16px;
+            border-radius: 4px;
+        }
+
+        /* Contact Section */
+        .contact-box {
+            background-color: var(--primary-color);
+            color: white;
+            border-radius: 8px;
+            padding: 40px;
+            text-align: center;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .contact-box h3 {
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+        }
+
+        .contact-details {
+            margin-top: 20px;
+            font-size: 1.1rem;
+            letter-spacing: 0.5px;
+        }
+        
+        .contact-details p {
+            margin: 5px 0;
+        }
+
+        footer {
+            background-color: #0f172a;
+            color: #94a3b8;
+            text-align: center;
+            padding: 30px 0;
+            font-size: 0.85rem;
+        }
+    </style>
+    <script>
+        function fixImgPath(img, singleExtPath, uppercasePath) {
+            if (!img.dataset.retryCount) {
+                img.dataset.retryCount = "1";
+                img.src = singleExtPath;
+            } else if (img.dataset.retryCount === "1") {
+                img.dataset.retryCount = "2";
+                img.src = uppercasePath;
+            }
+        }
+    </script>
+</head>
+<body>
+
+    <!-- Header / Hero -->
+    <header>
+        <div class="container">
+            <h1>郑杰 (Zheng Jie)</h1>
+            <div class="subtitle">产品经理 & 产品负责人</div>
+            <div class="tagline">专注于复杂企业级工业软件系统（PLM）的抽象建模与核心研发治理。深度拥抱下一代智能化技术，推进 AI Agent 智能代理协同场景与工业大模型 RAG（检索增强生成）知识框架在细分工业场景的闭环落地。</div>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <a href="#about">个人简介</a>
+            <a href="#experience">专业项目履历</a>
+            <a href="#honors">荣誉奖项</a>
+            <a href="#contact">联系我</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        
+        <!-- About Section -->
+        <section id="about">
+            <h2 class="section-title">个人简介</h2>
+            <div class="profile-grid">
+                <div class="profile-text">
+                    <p>我是一名具备深厚底座设计功底、严谨抽象建模思维，且积极探索前沿数智化技术落地的系统分析师负责人与产品经理。长期扎根于企业级复杂核心业务系统（如供应链、大规模商品服务中台、下一代工业 PLM 系统）的规划、设计与产品线治理工作。</p>
+                    <p>我长于将繁琐杂乱的客户诉求与交付场景，进行高度的模型化与组件化重构。通过构建高复用、强拓展的标准化底座，解决企业级软件定制开发比例过高（个案臃肿）的行业痛点。</p>
+                    <p>作为技术前沿的坚定践行者，我正全力主导将下一代人工智能引入工业级软件产品。积极推进基于工业领域大模型的 RAG（检索增强生成） 知识库架构搭建，以此解决复杂物料规则合规、打样工艺历史数据相似性识别及高新法规校验中的数据质量场景；同时，深度主导 AI Agent（智能代理）协同场景的接入与场景闭环，力求通过智能化代理机制从根本上实现传统工业系统的效能跃升与降本转型。</p>
+                </div>
+                <div class="skills-card">
+                    <h3>核心技能栈</h3>
+                    <ul class="skills-list">
+                        <li>PLM工业大底座重构与建模</li>
+                        <li>AI Agent 场景接入与流程协同</li>
+                        <li>大模型工业场景 RAG 落地架构</li>
+                        <li>复杂低代码引擎</li>
+                        <li>跨系统高级编码与多分支签核引擎</li>
+                        <li>大型数智化中台瘦身与降本治理</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Experience Section -->
+        <section id="experience">
+            <h2 class="section-title">专业项目履历</h2>
+            <div class="timeline">
+                
+                <!-- Item 1: Digiwin -->
+                <div class="timeline-item">
+                    <div class="timeline-header">
+                        <span class="company-name">鼎捷软件 (Digiwin)</span>
+                        <span class="job-title">产品负责人 & 产品经理</span>
+                        <span class="job-date">至今</span>
+                    </div>
+                    <div class="timeline-body">
+                        <ul>
+                            <li><strong>模块一：主导下一代 PLM 核心底座重构（平台底座能力建设）</strong><br>主导 PLM 2.0 平台底座的架构重构，将复杂多变的业务诉求抽象为高复用、强拓展的工业软件底层框架。设计低代码级别的通用表单引擎与弹性签核机制，建立支持高交互拓扑联动（如甘特图/节点图）及动态高级控制逻辑的自定义配置框架，实现企业级业务全生命周期流程的标准化通用建模。</li>
+                            <li><strong>模块二：主导流程行业场景方案 modular化与标准化治理（降本增效战略）</strong><br>推进多垂直细分行业（化工、日化、新能源等）核心算法与工艺逻辑的组件化沉淀，构建开箱即用的行业方案包。强力践行产研标准化战略，主导平台轻量化瘦身与私有化部署资源消耗降低 30% 的全局治理，通过建立严硬的研发复用红线卡绝劣质客开，推动项目从“定制化开发”向“标准化交付”转型。</li>
+                            <li><strong>模块三：前沿数智化技术融合与工业软件场景探索（智能化演进）</strong><br>主导前沿大模型技术与传统工业软件的深度融合与战略布局。负责推进下一代 AI Agent（智能代理）协同工作流的接入空间规划，并搭建基于 RAG（检索增强生成）知识框架的自动化智能检测与合规校验体系，驱动传统业务流转实现数智化资产回流与效能跃升。</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Item 2: Suning -->
+                <div class="timeline-item">
+                    <div class="timeline-header">
+                        <span class="company-name">苏宁易购 (Suning)</span>
+                        <span class="job-title">高级产品经理 / 供应链业务核心骨干</span>
+                        <span class="job-date">2020年前后</span>
+                    </div>
+                    <div class="timeline-body">
+                        <ul>
+                            <li><strong>核心业务线深耕：</strong>负责苏宁易购供应链 BU——商品服务产品部的核心产品线规划与系统迭代。</li>
+                            <li><strong>系统稳定性攻坚：</strong>针对大流量、高并发的电商供应链场景，进行全链路梳理与稳定性改造，所负责产品线荣获供应链 BU“最佳稳定性产品线奖”。</li>
+                            <li><strong>优秀绩效表现：</strong>具备高标准的交付意志，个人工作表现优异、业绩突出，荣获苏宁“2020年度优秀员工奖”，并屡次获评季度绩效优秀，写入企业荣誉勋章墙。</li>
+                        </ul>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Honors Section -->
+        <section id="honors">
+            <h2 class="section-title">荣誉及致信</h2>
+            <div class="honors-grid">
+                
+                <!-- Honor 1: 金鼎奖 -->
+                <div class="honor-card">
+                    <div class="honor-img-container">
+                        <img src="digiwin_trophy.jpg.jpg" onerror="fixImgPath(this, 'digiwin_trophy.jpg', 'digiwin_trophy.JPG')" alt="2023年度金鼎奖-最佳产品研发">
+                    </div>
+                    <div class="honor-info">
+                        <span class="honor-tag tag-digiwin">鼎捷软件</span>
+                        <h3 class="honor-title">2023年度 金鼎奖 - 最佳产品研发</h3>
+                        <p class="honor-desc">因在产品核心架构设计及技术研发攻坚中的卓越价值表现，被授予公司年度重量级奖项“金鼎奖”。</p>
+                    </div>
+                </div>
+
+                <!-- Honor 2: 鼎捷领奖 -->
+                <div class="honor-card">
+                    <div class="honor-img-container">
+                        <img src="digiwin_ceremony.jpg.jpg" onerror="fixImgPath(this, 'digiwin_ceremony.jpg', 'digiwin_ceremony.JPG')" alt="年度盛典颁奖现场">
+                    </div>
+                    <div class="honor-info">
+                        <span class="honor-tag tag-digiwin">鼎捷软件</span>
+                        <h3 class="honor-title">年度盛典现场授奖</h3>
+                        <p class="honor-desc">核心研发 project 组在公司年会盛典上作为业务突破及创新表率登台接受表彰。</p>
+                    </div>
+                </div>
+
+                <!-- Honor 3: 鼎捷绩效通知 (带自动播放轮播图) -->
+                <div class="honor-card">
+                    <div class="honor-img-container">
+                        <div class="carousel-container" onmouseenter="pauseAutoplay()" onmouseleave="resumeAutoplay()">
+                            <div class="carousel-slides">
+                                <img src="digiwin_performance.png.png" onerror="fixImgPath(this, 'digiwin_performance.png', 'digiwin_performance.PNG')" class="carousel-slide active" alt="2023Y1绩效考核A">
+                                <img src="digiwin_performance1.jpg.jpg" onerror="fixImgPath(this, 'digiwin_performance1.jpg', 'digiwin_performance1.PNG')" class="carousel-slide" alt="2023Y2绩效考核A">
+                                <img src="digiwin_performance2.png.png" onerror="fixImgPath(this, 'digiwin_performance2.png', 'digiwin_performance2.PNG')" class="carousel-slide" alt="2022Y2绩效考核A">
+                            </div>
+                            <button class="carousel-btn prev" onclick="moveSlide(-1, event)">&#10094;</button>
+                            <button class="carousel-btn next" onclick="moveSlide(1, event)">&#10095;</button>
+                            <div class="carousel-dots">
+                                <span class="dot active" onclick="currentSlide(0, event)"></span>
+                                <span class="dot" onclick="currentSlide(1, event)"></span>
+                                <span class="dot" onclick="currentSlide(2, event)"></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="honor-info">
+                        <span class="honor-tag tag-digiwin">鼎捷软件</span>
+                        <h3 class="honor-title">连续多周期考核蝉联 卓越绩效 A 级</h3>
+                        <p class="honor-desc">2022Y2、2023Y1、2023Y2 连续斩获最高级别卓越绩效。评语指出：在主导数字化中台改造、国网大型项目发布交付及探索研发数据质量等场景中成果斐然。</p>
+                    </div>
+                </div>
+
+                <!-- Honor 4: 苏宁最佳稳定性产品线 -->
+                <div class="honor-card">
+                    <div class="honor-img-container">
+                        <img src="suning_stability_award.jpg.jpg" onerror="fixImgPath(this, 'suning_stability_award.jpg', 'suning_stability_award.JPG')" alt="最佳稳定性产品线奖">
+                    </div>
+                    <div class="honor-info">
+                        <span class="honor-tag tag-suning">苏宁易购</span>
+                        <h3 class="honor-title">2020年度第二次最佳团队 - 最佳稳定性产品线奖</h3>
+                        <p class="honor-desc">由苏宁易购供应链 BU 颁发，表彰商品服务产品部在支撑大规模高并发供应链业务中展现出的极其过硬的技术与系统稳定性把控力。</p>
+                    </div>
+                </div>
+
+                <!-- Honor 5: 苏宁优秀员工 -->
+                <div class="honor-card">
+                    <div class="honor-img-container">
+                        <img src="suning_excellent_employee.jpg.jpg" onerror="fixImgPath(this, 'suning_excellent_employee.jpg', 'suning_excellent_employee.JPG')" alt="2020年度优秀员工奖">
+                    </div>
+                    <div class="honor-info">
+                        <span class="honor-tag tag-suning">苏宁易购</span>
+                        <h3 class="honor-title">2020年度 优秀员工奖（附奖牌）</h3>
+                        <p class="honor-desc">官方认证“在2020年度工作中表现优异，业绩突出”，由科技集团人力资源中心签署并授予专属荣誉铜牌。</p>
+                    </div>
+                </div>
+
+                <!-- Honor 6: 苏宁勋章墙 -->
+                <div class="honor-card">
+                    <div class="honor-img-container">
+                        <img src="suning_medal_wall.jpg.jpg" onerror="fixImgPath(this, 'suning_medal_wall.jpg', 'suning_medal_wall.JPG')" alt="苏宁荣誉勋章墙">
+                    </div>
+                    <div class="honor-info">
+                        <span class="honor-tag tag-suning">苏宁易购</span>
+                        <h3 class="honor-title">数字化荣誉勋章墙</h3>
+                        <p class="honor-desc">苏宁内部系统个人荣誉值达 14，包含多项“季度绩效优秀”勋章与年度优秀荣誉积累。</p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact">
+            <div class="contact-box">
+                <h3>期待与您的业务探讨或团队合作</h3>
+                <p>无论您是正在寻找能够承接复杂业务中台与 PLM 系统设计的 SA Lead，还是对下一代企业级 AI 智能应用落地感兴趣的前沿团队，都欢迎随时与我联系。</p>
+                <div class="contact-details">
+                    <p>姓名：郑杰</p>
+                    <p>邮箱：yathumadinatu@gmail.com</p>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2026 郑杰. All Rights Reserved. | 探索数字化深度，构建智能化未来</p>
+    </footer>
+
+    <script>
+        let currentIdx = 0;
+        const slides = document.querySelectorAll('.carousel-slide');
+        const dots = document.querySelectorAll('.dot');
+        let autoplayTimer = null;
+        const intervalTime = 3000;
+
+        function showSlide(idx) {
+            if (idx >= slides.length) currentIdx = 0;
+            else if (idx < 0) currentIdx = slides.length - 1;
+            else currentIdx = idx;
+            
+            slides.forEach((slide, i) => {
+                slide.classList.toggle('active', i === currentIdx);
+            });
+            dots.forEach((dot, i) => {
+                dot.classList.toggle('active', i === currentIdx);
+            });
+        }
+
+        function moveSlide(delta, event) {
+            if (event) event.stopPropagation();
+            showSlide(currentIdx + delta);
+            resetAutoplay();
+        }
+
+        function currentSlide(idx, event) {
+            if (event) event.stopPropagation();
+            showSlide(idx);
+            resetAutoplay();
+        }
+
+        function startAutoplay() {
+            if(!autoplayTimer) {
+                autoplayTimer = setInterval(() => {
+                    showSlide(currentIdx + 1);
+                }, intervalTime);
+            }
+        }
+
+        function pauseAutoplay() {
+            clearInterval(autoplayTimer);
+            autoplayTimer = null;
+        }
+
+        function resumeAutoplay() {
+            startAutoplay();
+        }
+
+        function resetAutoplay() {
+            pauseAutoplay();
+            startAutoplay();
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            startAutoplay();
+        });
+    </script>
+</body>
+</html>
